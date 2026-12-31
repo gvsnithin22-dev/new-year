@@ -1,0 +1,385 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Trebuchet MS', Arial, sans-serif;
+    background: radial-gradient(
+        ellipse at center,
+        #29205f 0%,
+        #100c32 55%,
+        #03020e 100%
+    );
+    color: white;
+    overflow-x: hidden;
+    text-align: center;
+}
+
+/* Fireworks canvas */
+
+#fireworks {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Stars background */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from {
+        opacity: .2;
+        transform: scale(.6);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+}
+
+/* Header */
+
+header {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: #ffd778;
+    letter-spacing: 2px;
+}
+
+.music-btn {
+    padding: 11px 20px;
+    border: 1px solid #d5b5ff;
+    border-radius: 25px;
+    color: white;
+    background: #34235c;
+    cursor: pointer;
+}
+
+/* Main content */
+
+main {
+    position: relative;
+    z-index: 2;
+}
+
+.hero {
+    min-height: 78vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 15px;
+}
+
+.top-text {
+    color: #ffdc92;
+    letter-spacing: 4px;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.year {
+    font-size: clamp(90px, 20vw, 180px);
+    font-weight: 900;
+    letter-spacing: 8px;
+    line-height: 1.1;
+    color: #ffd66e;
+    text-shadow:
+        0 0 10px #ffd66e,
+        0 0 30px #ff9c38,
+        0 0 70px #b65cff;
+    animation: yearGlow 2s infinite alternate;
+}
+
+@keyframes yearGlow {
+    from {
+        text-shadow: 0 0 15px #ffd66e;
+    }
+
+    to {
+        text-shadow:
+            0 0 30px #ffd66e,
+            0 0 70px #ff9c38,
+            0 0 100px #9e57ff;
+    }
+}
+
+.hero h1 {
+    font-size: clamp(25px, 5vw, 45px);
+    letter-spacing: 5px;
+    color: #fff2d1;
+    margin-top: 10px;
+}
+
+.description {
+    color: #d4c6ff;
+    margin: 18px 0 35px;
+    font-size: 17px;
+}
+
+.countdown-title {
+    color: #f9d58b;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.time-box {
+    width: 85px;
+    padding: 16px 5px;
+    background: rgba(87, 61, 143, .35);
+    border: 1px solid #9e83e8;
+    border-radius: 12px;
+    backdrop-filter: blur(8px);
+}
+
+.time-box span {
+    display: block;
+    font-size: 30px;
+    color: #ffdf90;
+    font-weight: bold;
+}
+
+.time-box small {
+    display: block;
+    margin-top: 7px;
+    color: #ddd0ff;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* Surprise button */
+
+.surprise-btn {
+    margin-top: 35px;
+    padding: 17px 28px;
+    border: none;
+    border-radius: 35px;
+    background: linear-gradient(90deg, #ed9d63, #ffdb83);
+    color: #281343;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 25px rgba(255, 192, 103, .4);
+    transition: .3s;
+}
+
+.surprise-btn:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 35px #ffcc70;
+}
+
+/* Wish card */
+
+.wish-section {
+    padding: 40px 18px;
+}
+
+.hidden {
+    display: none;
+}
+
+.wish-card {
+    max-width: 650px;
+    margin: auto;
+    padding: 40px 30px;
+    border: 1px solid #dcb66e;
+    border-radius: 22px;
+    background: linear-gradient(
+        145deg,
+        rgba(46, 31, 105, .96),
+        rgba(89, 36, 105, .96)
+    );
+    box-shadow: 0 0 45px rgba(179, 116, 255, .3);
+    animation: reveal 1s ease;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.wish-icon {
+    font-size: 65px;
+    margin-bottom: 20px;
+}
+
+.wish-label {
+    font-size: 11px;
+    color: #ffd98a;
+    letter-spacing: 3px;
+}
+
+.wish-card h2 {
+    font-size: 35px;
+    color: #ffdf91;
+    margin: 22px 0;
+}
+
+.wish-message {
+    color: #eee7ff;
+    font-size: 16px;
+    line-height: 2;
+    white-space: pre-line;
+}
+
+.wish-card h3 {
+    font-size: 15px;
+    color: #ffdf91;
+    margin: 28px 0;
+    letter-spacing: 1px;
+}
+
+.wish-emoji {
+    font-size: 30px;
+    margin: 20px;
+}
+
+.signature {
+    line-height: 2;
+    color: #e8d8ff;
+}
+
+.signature span {
+    font-size: 25px;
+    color: #ffdf91;
+    font-weight: bold;
+}
+
+/* Bottom section */
+
+.bottom-section {
+    padding: 50px 15px;
+}
+
+.bottom-section h2 {
+    color: #ffdf91;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.bottom-section p {
+    color: #cfc4ee;
+}
+
+.bottom-emoji {
+    margin-top: 20px;
+    font-size: 30px;
+}
+
+/* Footer */
+
+footer {
+    position: relative;
+    z-index: 2;
+    padding: 22px 10px;
+    border-top: 1px solid rgba(255,255,255,.1);
+    color: #c8bde9;
+    font-size: 13px;
+}
+
+footer strong {
+    color: #ffdc91;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 480px) {
+
+    header {
+        padding: 18px 15px;
+    }
+
+    .logo {
+        font-size: 17px;
+    }
+
+    .music-btn {
+        padding: 9px 13px;
+        font-size: 12px;
+    }
+
+    .top-text {
+        letter-spacing: 2px;
+        font-size: 10px;
+    }
+
+    .hero h1 {
+        letter-spacing: 2px;
+    }
+
+    .description {
+        font-size: 14px;
+    }
+
+    .countdown {
+        gap: 8px;
+    }
+
+    .time-box {
+        width: 70px;
+        padding: 12px 3px;
+    }
+
+    .time-box span {
+        font-size: 25px;
+    }
+
+    .wish-card {
+        padding: 30px 18px;
+    }
+
+    .wish-card h2 {
+        font-size: 27px;
+    }
+
+    .wish-message {
+        font-size: 14px;
+    }
+}
